@@ -31,6 +31,10 @@ bin/
 build/
 dist/
 out/
+!examples/09-copilot-intellij/src/main/java/pl/edu/pjatk/mpr/copilot/adapters/out/
+!examples/09-copilot-intellij/src/main/java/pl/edu/pjatk/mpr/copilot/adapters/out/**
+!examples/09-copilot-intellij/src/main/java/pl/edu/pjatk/mpr/copilot/application/ports/out/
+!examples/09-copilot-intellij/src/main/java/pl/edu/pjatk/mpr/copilot/application/ports/out/**
 
 # Package
 node_modules/
