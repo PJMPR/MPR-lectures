@@ -31,7 +31,6 @@ public final class DaySchedule {
                 .findFirst()
                 .orElseThrow(() -> new UnknownProgramEvent(eventId));
 
-        // Celowa luka do wykładu 09: brakuje sprawdzenia konfliktu w nowej sali.
         String previousRoomId = current.roomId;
         current.roomId = newRoomId;
         return new RoomChanged(eventId, previousRoomId, newRoomId, date);
@@ -57,15 +56,6 @@ public final class DaySchedule {
                 .map(entry -> entry.roomId)
                 .findFirst()
                 .orElseThrow(() -> new UnknownProgramEvent(eventId));
-    }
-
-    /**
-     * Sprawdza, czy wydarzenie o podanym identyfikatorze znajduje się
-     * w tym harmonogramie dnia.
-     */
-    public boolean containsEvent(String eventId) {
-        // TODO: sprawdź wpisy harmonogramu bez udostępniania kolekcji entries.
-        throw new UnsupportedOperationException("Not implemented yet");
     }
 
     private static final class Entry {
