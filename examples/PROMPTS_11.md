@@ -296,7 +296,7 @@ Czy reviewer bez edycji jest bardziej rzetelny?
 
 ## 8. Slash commands w praktyce [BONUS]
 
-**Cel**: Pokazać jak slash commands przyspieszają pracę z agenta.
+**Cel**: Pokazać jak slash commands przyspieszają pracę z agenta, plus wołanie skillów i prompt files.
 
 **Scenariusz:**
 
@@ -310,19 +310,31 @@ Zaznacz kod (np. TimeSlot.java lub DaySchedule.java)
 /doc — agent dodaje dokumentację
 ```
 
+**Po utworzeniu skillów i prompt files — możesz je wołać z `/`:**
+
+```
+/domain-change — zaladuj skill do zmiany w modelu domenowym
+/create-rest-api — zaladuj skill do tworzenia endpointa REST
+/create-ui-component — zaladuj skill do tworzenia komponentu UI
+/implement-business-rule — uruchom prompt file dla reguły biznesowej
+/create-rest-endpoint — uruchom prompt file dla endpointa
+/create-ui-form — uruchom prompt file dla formularza
+```
+
 **Porównanie:**
 
-| Bez slash commands | Z slash commands |
+| Tradycyjnie | Z slash commands |
 |---|---|
-| "Wyjaśnij tę metodę..." (długie) | /explain (krótkie) |
-| "Wygeneruj testy do tego kodu..." | /tests |
-| "Dodaj komentarze JavaDoc..." | /doc |
-| "Sprawdź czy nie ma błędów..." | /fix |
+| "Użyj skillu domain-change..." | `/domain-change` |
+| "Załaduj prompt file implement-business-rule..." | `/implement-business-rule` |
+| "Wyjaśnij tę metodę..." | `/explain` |
+| "Wygeneruj testy do tego kodu..." | `/tests` |
 
 **Obserwuj**:
 - Czy agent szybciej odpowiada na slash commands?
 - Czy rezultat jest bardziej precyzyjny?
 - Które komendy są najprzydatniejsze?
+- Czy `/skill-name` i `/prompt-name` rzeczywiście zaladowują te zasoby?
 
 ---
 
