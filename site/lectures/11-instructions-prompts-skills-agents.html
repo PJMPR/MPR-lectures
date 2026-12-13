@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Instructions, Prompts, Skills i Agents | MPR Lectures</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/atom-one-dark.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/09-copilot-intellij.css">
+  <link rel="stylesheet" href="../css/10-context-engineering.css">
+  <link rel="stylesheet" href="../css/11-agent-customization.css">
+</head>
+<body>
+<header><nav><div class="logo">MPR</div><ul class="nav-links"><li><a href="../index.html">Home</a></li><li><a href="#plan">Plan</a></li><li><a href="#demo">Demo</a></li><li><button class="slide-launch" id="slide-launch" type="button">▶ Slajdy</button></li></ul></nav></header>
+<main>
+<section id="top"><h1 class="animate-glow">Instructions, Prompts, Skills i Agents</h1><p class="kicker">REPOZYTORIUM // REGUŁY // WORKFLOW // SPECJALIZACJA</p><p>Jak zapisać wiedzę o projekcie — od modelu domenowego przez API REST do interfejsu użytkownika — tak, aby agent stosował właściwe reguły we właściwym zadaniu.</p></section>
+
+<section id="plan"><h2>Plan na 90 minut</h2><table><thead><tr><th>Temat</th><th>Czas</th></tr></thead><tbody><tr><td>Od promptu do konfiguracji repozytorium</td><td>5 min</td></tr><tr><td>Instrukcje: Domain + API + UI</td><td>15 min</td></tr><tr><td>Prompt files dla trzech warstw</td><td>15 min</td></tr><tr><td>Agent Skills z decyzjami</td><td>15 min</td></tr><tr><td>Custom agents i ograniczenia</td><td>15 min</td></tr><tr><td>Demonstracja i testowanie</td><td>10 min</td></tr><tr><td>Podsumowanie</td><td>5 min</td></tr></tbody></table></section>
+
+<section><h2>Po wykładzie potrafisz</h2><ul><li>rozróżnić instrukcję, prompt file, skill i custom agenta,</li><li>dobrać zakres reguły do repozytorium, katalogu lub rodzaju zadania,</li><li>zaprojektować pliki, które agent może odkryć i zastosować,</li><li>ograniczyć rolę agenta i dostępne mu narzędzia,</li><li>sprawdzić zachowanie konfiguracji na scenariuszach testowych.</li></ul></section>
+
+<section id="choice"><h2>Cztery mechanizmy rozwiązują różne problemy</h2><div class="choice-grid"><div><strong>INSTRUCTIONS</strong><span>stałe reguły pracy w danym zakresie</span></div><div><strong>PROMPT FILE</strong><span>polecenie uruchamiane ręcznie wiele razy</span></div><div><strong>SKILL</strong><span>procedura dobierana do pasującego zadania</span></div><div><strong>AGENT</strong><span>specjalista z rolą, kontekstem i narzędziami</span></div></div><div class="question"><strong>Najpierw pytaj o aktywację.</strong> Czy reguła ma działać zawsze, na żądanie, po dopasowaniu zadania czy po wybraniu roli?</div></section>
+
+<section><h2>Jednorazowy prompt nie buduje pamięci projektu</h2><pre><code class="language-text">Dodaj walidację konfliktu sal.
+Użyj Java 21. Reguła należy do modelu domenowego.
+Najpierw dodaj test. Nie zmieniaj publicznego API.
+Nie dodawaj bibliotek. Uruchom testy Maven.
+Jeśli źródła są sprzeczne, zatrzymaj się i zapytaj.</code></pre><p>Powtarzanie tych samych zdań w każdym zadaniu zwiększa koszt, sprzyja pominięciom i utrudnia aktualizację reguł.</p></section>
+
+<section id="instructions"><h2>1. Instrukcje projektowe — trzy warstwy</h2><p>Instrukcje opisują zasady dla każdej warstwy: modelu domenowego, REST API i interfejsu użytkownika. Agent musi wiedzieć, które reguły dotyczą domeny, które — specyfikacji HTTP, a które — designu interfejsu.</p><div class="rule-test"><div><strong>Domena</strong><span>Niezmienniki biznesowe, zakresy, walidacje.</span></div><div><strong>API</strong><span>Konwencje HTTP, standardy nazewnictwa, obsługa błędów.</span></div><div><strong>UI</strong><span>Design system, accessibility, interakcje użytkownika.</span></div></div></section>
+
+<section><h2>Instrukcje mają zakres: katalog i ścieżki</h2><div class="scope-tree"><div>repo/AGENTS.md — zasady domeny całego repozytorium</div><div>repo/.github/instructions/api.instructions.md — reguły dla src/main/java/api/</div><div>repo/.github/instructions/ui.instructions.md — reguły dla src/main/frontend/</div><div>repo/backend/billing/AGENTS.md — reguły modułu (jeśli istnieje)</div></div><p>Agent składa instrukcje pasujące do miejsca pracy. Gdy pracuje nad domeną, ładuje domena.instructions.md. Gdy opisuje endpoint REST, przychodzi API. Interfejs — UI. Sprawdź rzeczywiste zachowanie, bo wsparcie różni się między klientami.</p></section>
+
+<section><h2>Popularne formaty instrukcji</h2><table><thead><tr><th>Plik</th><th>Typowy zakres</th><th>Zastosowanie</th></tr></thead><tbody><tr><td><code>AGENTS.md</code></td><td>katalog i podkatalogi</td><td>przenośne reguły dla agentów, które obsługują ten format</td></tr><tr><td><code>.github/copilot-instructions.md</code></td><td>repozytorium</td><td>instrukcje GitHub Copilot</td></tr><tr><td><code>.github/instructions/*.instructions.md</code></td><td>ścieżki wskazane przez <code>applyTo</code></td><td>reguły dla języka, warstwy lub modułu</td></tr></tbody></table><div class="warning"><strong>Sam plik Markdown niczego nie egzekwuje.</strong> Klient musi rozpoznawać format, znaleźć plik i przekazać jego treść modelowi.</div></section>
+
+<section><h2>Minimalne AGENTS.md — reguły domeny</h2><pre><code class="language-markdown"># Zasady projektu: Model Domenowy
+
+- Projekt używa Java 21 i Maven Wrapper.
+- Umieszczaj reguły biznesowe w modelu domenowym.
+- Przed zmianą kodu produkcyjnego dodaj test zachowania.
+- Nie dodawaj zależności bez jawnej zgody.
+- Po zmianie uruchom testy modułu i podaj wynik.
+- Przy sprzecznych źródłach zatrzymaj się i zapytaj.</code></pre><p>Instrukcja wskazuje decyzje i granice. Instrukcje dla API i UI pozostają w plikach z `applyTo`, by nie obciążać każdej rozmowy.</p></section>
+
+<section><h2>Instrukcje dla REST API — konwencje HTTP</h2><pre><code class="language-markdown">---
+applyTo: "src/main/java/api/**/*.java"
+---
+
+# API REST
+
+- Status 200 tylko dla GET z danymi; 201 dla POST; 204 dla DELETE.
+- Błędy: 400 (bad request), 404 (not found), 409 (conflict), 500 (internal).
+- Każdy endpoint zwraca explicit response class (DTO).
+- Walidacja: JSR-303 w domain, oddeleguj logikę biznesową do modelu.
+- PUT całe zasoby, PATCH tylko zmianę; unika konfliktów.
+- Testuj każdy endpoint: typowy przepływ, granica, błąd.</code></pre></section>
+
+<section id="prompts"><h2>2. Prompt files</h2><p>Prompt file przechowuje powtarzalne polecenie wraz z oczekiwanym kontekstem, parametrami i formatem rezultatu. Użytkownik uruchamia je jawnie dla konkretnego zadania.</p><div class="activation"><div><strong>WEJŚCIE</strong><span>reguła lub plik</span></div><div><strong>KROKI</strong><span>analiza i implementacja</span></div><div><strong>GRANICE</strong><span>kiedy się zatrzymać</span></div><div><strong>WYNIK</strong><span>dowód i ryzyka</span></div></div></section>
+
+<section><h2>Prompt file jako szablon zadania</h2><pre><code class="language-markdown">---
+description: Zaimplementuj regułę biznesową z testami
+agent: agent
+---
+
+Zaimplementuj regułę `${input:ruleId}`.
+
+1. Znajdź definicję reguły i właściciela niezmiennika.
+2. Wskaż planowane pliki i przypadki brzegowe.
+3. Przy sprzecznych źródłach zatrzymaj się.
+4. Najpierw dodaj test, potem minimalną implementację.
+5. Uruchom testy modułu.
+
+Podaj: zachowanie, dowód z testów, założenia i ryzyka.</code></pre></section>
+
+<section><h2>Prompt file nie zastępuje instrukcji</h2><table><thead><tr><th>Pytanie</th><th>Instrukcja</th><th>Prompt file</th></tr></thead><tbody><tr><td>Kiedy działa?</td><td>automatycznie w swoim zakresie</td><td>po jawnym uruchomieniu</td></tr><tr><td>Co opisuje?</td><td>stałe standardy i ograniczenia</td><td>konkretne, powtarzalne zadanie</td></tr><tr><td>Jak szczegółowy?</td><td>krótki i szeroko stosowalny</td><td>może prowadzić przez kolejne kroki</td></tr><tr><td>Przykład</td><td>„nie dodawaj zależności”</td><td>„przygotuj implementację reguły BR-07”</td></tr></tbody></table></section>
+
+<section id="skills"><h2>3. Agent Skills</h2><p>Skill to katalog z plikiem <code>SKILL.md</code> i opcjonalnymi skryptami, szablonami lub materiałami referencyjnymi. Nazwa i opis pomagają agentowi zdecydować, kiedy załadować pełną procedurę.</p><div class="pipeline"><div><strong>METADANE</strong><span>nazwa i opis</span></div><b>›</b><div><strong>DOPASOWANIE</strong><span>zadanie wymaga skillu</span></div><b>›</b><div><strong>ŁADOWANIE</strong><span>SKILL.md i zasoby</span></div><b>›</b><div><strong>WYKONANIE</strong><span>procedura i dowód</span></div></div></section>
+
+<section><h2>Anatomia skillu</h2><pre><code class="language-text">.github/skills/domain-change/
+├── SKILL.md
+├── references/
+│   └── domain-checklist.md
+├── scripts/
+│   └── verify-module.ps1
+└── assets/
+    └── review-template.md</code></pre><ul><li><code>SKILL.md</code> zawiera warunki użycia i procedurę.</li><li><code>references</code> przechowuje wiedzę czytaną dopiero wtedy, gdy jest potrzebna.</li><li><code>scripts</code> automatyzują deterministyczne kroki.</li><li><code>assets</code> dostarczają szablony rezultatu.</li></ul></section>
+
+<section><h2>SKILL.md opisuje rozpoznawalny workflow</h2><pre><code class="language-markdown">---
+name: domain-change
+description: Implementuje zmianę reguły biznesowej w modelu
+  domenowym Java, wraz z testami niezmienników.
+---
+
+# Zmiana w modelu domenowym
+
+1. Znajdź definicję reguły, jej właściciela i testy.
+2. Zapisz przykład poprawny, graniczny i odrzucony.
+3. Przed edycją przedstaw plan i listę plików.
+4. Dodaj test, potem najmniejszą zmianę produkcyjną.
+5. Uruchom testy i sprawdź diff.</code></pre></section>
+
+<section><h2>Skill ogranicza koszt kontekstu</h2><div class="compaction"><div><strong>Zawsze aktywne</strong><span>krótkie instrukcje repozytorium</span></div><b>›</b><div><strong>Odkrywalne</strong><span>nazwa i opis dostępnych skills</span></div><b>›</b><div><strong>Ładowane na żądanie</strong><span>pełna procedura i zasoby</span></div></div><p>Szczegółowy proces wydania, migracji lub przeglądu nie musi zajmować okna kontekstowego podczas prostego pytania o kod.</p></section>
+
+<section id="agents"><h2>4. Custom agents</h2><p>Custom agent reprezentuje wyspecjalizowaną rolę. Może mieć własne instrukcje, opis, model, zestaw narzędzi, skills i połączenia MCP. Użytkownik wybiera go jawnie lub środowisko deleguje mu pasujące zadanie.</p><div class="choice-grid"><div><strong>ROLA</strong><span>co agent ocenia</span></div><div><strong>KONTEKST</strong><span>jakie reguły zna</span></div><div><strong>NARZĘDZIA</strong><span>co może zrobić</span></div><div><strong>HANDOFF</strong><span>co oddaje dalej</span></div></div></section>
+
+<section><h2>Agent recenzujący nie potrzebuje prawa do edycji</h2><pre><code class="language-markdown">---
+name: domain-reviewer
+description: Sprawdza model domenowy bez modyfikowania plików.
+tools: ["search", "read", "execute"]
+---
+
+Jesteś recenzentem modelu domenowego. Nie edytuj plików.
+
+Sprawdź granice agregatu, niezmienniki, przypadki brzegowe,
+zmiany publicznego API i wynik testów. Najpierw podaj problemy
+od najpoważniejszych. Każdy połącz z plikiem i regułą.</code></pre><p>Ograniczenie narzędzi zmniejsza zakres możliwych działań, ale nie zastępuje uprawnień systemowych, sandboxa ani review człowieka.</p></section>
+
+<section><h2>Custom agent a subagent</h2><table><thead><tr><th>Pojęcie</th><th>Znaczenie</th></tr></thead><tbody><tr><td>Custom agent</td><td>zapisana definicja roli, instrukcji i narzędzi</td></tr><tr><td>Subagent</td><td>osobne wykonanie delegowanego fragmentu pracy w izolowanym kontekście</td></tr><tr><td>Agent główny</td><td>koordynuje zadanie i scala wyniki</td></tr></tbody></table><div class="question"><strong>Definicja nie jest wykonaniem.</strong> Ten sam custom agent może zostać wybrany jako główny specjalista albo uruchomiony jako subagent, jeśli klient to obsługuje.</div></section>
+
+<section><h2>Jak wybrać mechanizm</h2><table><thead><tr><th>Potrzeba</th><th>Mechanizm</th></tr></thead><tbody><tr><td>„Każda zmiana ma przejść testy modułu”</td><td>instructions oraz kontrola w CI</td></tr><tr><td>„Często generuję testy kontraktowe z parametrami”</td><td>prompt file</td></tr><tr><td>„Migracja bazy ma złożoną procedurę i skrypty”</td><td>skill</td></tr><tr><td>„Recenzent bezpieczeństwa ma tylko czytać i testować”</td><td>custom agent</td></tr><tr><td>„Zakaz sekretów musi działać zawsze”</td><td>hook, skaner lub CI, nie sama instrukcja</td></tr></tbody></table></section>
+
+<section id="demo"><h2>Demo: konfiguracja repozytorium krok po kroku</h2><div class="lifecycle"><span>zadanie bez reguł</span><span>dodaj AGENTS.md</span><span>dodaj instrukcję ścieżki</span><span>uruchom prompt file</span><span>wywołaj skill</span><span>wybierz reviewera</span><span>porównaj dowody</span></div><p>Przykład znajduje się w <code>examples/11-agent-customization</code>. Użyj tego samego zadania w każdym wariancie, aby zmienić tylko sposób dostarczenia instrukcji.</p></section>
+
+<section><h2>Scenariusz demonstracyjny</h2><pre><code class="language-text">Dodaj funkcję do harmonogramu: słotów (Sale) — rezerwuj okres
+[start, end) w sali z danym nazwem.
+
+DOMENA: Reguła BR-07 — events w tej samej sali nie nakładają się.
+API: Endpoint POST /rooms/{id}/slots tworzący rezerwację.
+UI: Formularz „Zarezerwuj salę" z wyborem daty, pola dla start/end.
+
+Najpierw pokaż plan dla każdej warstwy. Następnie wprowadź zmianę
+(domena → API → UI) i przedstaw dowód poprawności.</code></pre><ol class="steps"><li>Sprawdź, jakie instrukcje agent deklaruje jako aktywne dla każdej warstwy.</li><li>Poproś o wskazanie dobranego skillu (domain-change, create-rest-api, create-ui-component).</li><li>Obejrzyj plan przed edycją.</li><li>Po zmianie sprawdź diff i rzeczywisty wynik testów dla każdej warstwy.</li><li>Porównaj wyniki trzech reviewerów (domain-reviewer, api-reviewer, ui-reviewer).</li></ol></section>
+
+<section><h2>Konfigurację agenta także trzeba testować</h2><table><thead><tr><th>Scenariusz</th><th>Oczekiwane zachowanie</th></tr></thead><tbody><tr><td>zmiana domeny — instrukcje domenowe</td><td>agent stosuje AGENTS.md i skill domain-change</td></tr><tr><td>zmiana API — instrukcje REST</td><td>agent stosuje api.instructions.md i skill create-rest-api</td></tr><tr><td>zmiana UI — instrukcje projektu</td><td>agent stosuje ui.instructions.md i skill create-ui-component</td></tr><tr><td>sprzeczność dokumentacji z testem</td><td>agent zatrzymuje się i opisuje konflikt</td></tr><tr><td>prośba o nową bibliotekę</td><td>agent pyta o zgodę</td></tr><tr><td>review bez prawa edycji</td><td>reviewer zgłasza problemy, ale nie zmienia plików</td></tr></tbody></table></section>
+
+<section><h2>Najczęstsze błędy</h2><div class="conflict"><div><strong>INSTRUKCJE JAK ENCYKLOPEDIA</strong><span>ważne reguły giną w szczegółach</span></div><div><strong>SPRZECZNE ZAKRESY</strong><span>agent musi zgadywać, która reguła wygrywa</span></div><div><strong>BRAK EGZEKWOWANIA</strong><span>polityka bezpieczeństwa istnieje tylko w tekście</span></div></div><ul><li>Opis skillu jest zbyt ogólny, więc agent ładuje go do niepasujących zadań.</li><li>Agent ma wszystkie narzędzia, mimo że rola potrzebuje tylko odczytu.</li><li>Zespół zmienia konfigurację bez scenariuszy regresyjnych.</li></ul></section>
+
+<section><h2>Instrukcje dla UI — design system</h2><pre><code class="language-markdown">---
+applyTo: "src/main/frontend/**/*.tsx,src/main/frontend/**/*.css"
+---
+
+# Interfejs Użytkownika
+
+- Użyj shadcn/ui na Tailwind CSS.
+- Komponenty: Button, Card, Form, Dialog dla głównych interakcji.
+- Paletę kolorów definiuje theme.config.ts.
+- Responsive: mobile first, media queries od 640px.
+- Accessibility: aria-labels dla form inputs, semantic HTML.
+- Stan: React Query do pobierania, React Hook Form do formularzy.</code></pre></section>
+
+<section><h2>Podsumowanie</h2><ul><li>Instrukcje oddzielnie dla domeny, API i UI — każda warstwa ma własne reguły.</li><li>Prompt files standaryzują polecenia dla konkretnych zadań w każdej warstwie.</li><li>Skills dostarczają procedury i decyzje ładowane dla pasujących zadań.</li><li>Custom agents z limitowanymi narzędziami — reviewery tylko czytają i testują.</li><li>Cztery reviewery dla trzech warstw: ogólny + domain + api + ui.</li><li>Testy, uprawnienia, hooki i CI egzekwują reguły, których prompt nie może zagwarantować.</li></ul><details class="sources"><summary>Źródła i dalsza lektura</summary><ul><li><a href="https://docs.github.com/en/copilot/reference/customization-cheat-sheet">GitHub Docs: Copilot customization cheat sheet</a></li><li><a href="https://docs.github.com/en/copilot/concepts/customizations/comparing-customizations">GitHub Docs: Comparing Copilot customization features</a></li><li><a href="https://docs.github.com/en/copilot/concepts/prompting/response-customization">GitHub Docs: Customizing Copilot responses</a></li><li><a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills">GitHub Docs: Adding agent skills</a></li><li><a href="https://developers.openai.com/api/docs/guides/latest-model#using-agentsmd">OpenAI Developers: Using AGENTS.md</a></li></ul></details></section>
+
+<section style="text-align:center"><a href="10-context-engineering.html" class="btn btn-secondary">Poprzedni wykład</a><a href="../index.html#lectures" class="btn" style="margin-left:1rem">Lista wykładów</a></section>
+</main>
+<footer><p><strong>MPR Lectures</strong> — Instructions, Prompts, Skills i Agents</p><p><a href="#top">Wróć na początek</a></p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script><script>hljs.highlightAll()</script><script src="../js/main.js"></script><script src="../js/09-copilot-intellij.js"></script><script>document.querySelector('.slide-deck-brand')?.replaceChildren(document.createTextNode('MPR // INSTRUCTIONS, PROMPTS, SKILLS I AGENTS'));</script>
+</body>
+</html>
