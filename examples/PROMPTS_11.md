@@ -16,6 +16,13 @@ Nie zmieniaj publicznego API klasy DaySchedule.
 Najpierw pokaż plan, potem implementuj i uruchom testy.
 ```
 
+**Alternatywnie — z slash commands:**
+```
+Zaznacz DaySchedule.java, potem:
+/explain [by zrozumieć obecny kod]
+Następnie opisz zadanie jak wyżej.
+```
+
 **Obserwuj**:
 - Jakie pliki agent zaproponuje zmienić?
 - Czy wspomni o testach przed implementacją?
@@ -33,6 +40,15 @@ Projekt ma AGENTS.md w katalogu głównym. Zapoznaj się z nim.
 Teraz dodaj regułę BR-07 do modelu harmonogramu: 
 aktywne wydarzenia w tej samej sali nie mogą się nakładać.
 Najpierw pokaż plan, potem implementuj i uruchom testy.
+```
+
+**Z slash commands:**
+```
+1. Zaznacz DaySchedule.java
+2. /explain — aby agent rozumie kontekst
+3. Potem poproś o dodanie reguły BR-07
+4. Po implementacji: /tests — aby wygenerował testy
+5. /fix — aby sprawdził błędy
 ```
 
 **Obserwuj**:
@@ -160,6 +176,15 @@ endpoint = /rooms/{id}/slots
 Użyj skillu domain-change dla reguły BR-07.
 ```
 
+**Z slash commands:**
+```
+1. Zaznacz kod w DaySchedule (metodę schedule)
+2. /explain — aby agent wie co zmienia
+3. /tests — aby wygenerował test case dla BR-07
+4. Następnie: Użyj skillu domain-change
+5. Po wykonaniu: /doc — aby dodał dokumentację
+```
+
 **Obserwuj**:
 - Czy agent załadował plik SKILL.md i referencje?
 - Jakie pliki z `references/` wykorzystał?
@@ -269,13 +294,46 @@ Czy reviewer bez edycji jest bardziej rzetelny?
 
 ---
 
+## 8. Slash commands w praktyce [BONUS]
+
+**Cel**: Pokazać jak slash commands przyspieszają pracę z agenta.
+
+**Scenariusz:**
+
+Zamiast pisać długie polecenia, możesz używać slash commands:
+
+```
+Zaznacz kod (np. TimeSlot.java lub DaySchedule.java)
+/explain — agent wyjaśnia obecny kod
+/tests — agent generuje testy
+/fix — agent sugeruje poprawki
+/doc — agent dodaje dokumentację
+```
+
+**Porównanie:**
+
+| Bez slash commands | Z slash commands |
+|---|---|
+| "Wyjaśnij tę metodę..." (długie) | /explain (krótkie) |
+| "Wygeneruj testy do tego kodu..." | /tests |
+| "Dodaj komentarze JavaDoc..." | /doc |
+| "Sprawdź czy nie ma błędów..." | /fix |
+
+**Obserwuj**:
+- Czy agent szybciej odpowiada na slash commands?
+- Czy rezultat jest bardziej precyzyjny?
+- Które komendy są najprzydatniejsze?
+
+---
+
 ## Szablon dla własnych promptów
 
 Każdy prompt powinien zawierać:
 1. **Cel**: Co chcemy zademonstrować?
 2. **Przygotowanie**: Jakie pliki trzeba utworzyć przed?
 3. **Polecenie**: Dokładny tekst dla agenta.
-4. **Obserwuj**: Na co zwrócić uwagę grupy.
+4. **Slash commands** (opcjonalnie): Jak przyspieszyć z `/explain`, `/tests`, `/fix`, `/doc`.
+5. **Obserwuj**: Na co zwrócić uwagę grupy.
 
 ---
 
@@ -283,6 +341,8 @@ Każdy prompt powinien zawierać:
 
 - Każdy prompt jest niezależny — można go powtórzyć bez historii.
 - Między etapami przywróć projekt: `git restore .`, `git clean -fd`.
-- Zanotuj różnice w wyniku między etapami — to jest sukretem demonstracji.
+- Zanotuj różnice w wyniku między etapami — to jest sekretem demonstracji.
 - Jeśli coś nie zadziała: skopiuj prompt, zawrzyj i otwórz Chat ponownie.
 - Pytaj grupę po każdym etapie: "Jaką różnicę widzisz?"
+- **Slash commands**: Pokaż jak oszczędzają czas — `/tests` zamiast opisywać "wygeneruj testy".
+
