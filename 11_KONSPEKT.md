@@ -4,16 +4,6 @@
 
 Wykład pokazuje, jak przenieść powtarzalne ustalenia z czatu do repozytorium dla trzech warstw: modelu domenowego, REST API i interfejsu użytkownika. Studenci rozróżniają instrukcje projektowe, prompt files, Agent Skills i custom agents, dobierają mechanizm do problemu oraz sprawdzają, czy agent rzeczywiście przestrzega reguł dla każdej warstwy.
 
-## Plan 90 minut
-
-- od jednorazowego promptu do konfiguracji repozytorium — 5 min
-- instrukcje projektowe: Domain + API + UI — 15 min
-- prompt files dla trzech warstw — 15 min
-- Agent Skills z decyzjami — 15 min
-- custom agents i ograniczanie narzędzi — 15 min
-- demonstracja oraz testowanie konfiguracji — 10 min
-- podsumowanie — 5 min
-
 ## Przygotowanie
 
 1. Otwórz `examples/11-agent-customization`.
