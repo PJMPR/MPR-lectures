@@ -32,7 +32,7 @@ Przeanalizuj README.md, docs/ oraz istniejący kod i konfigurację projektu, je�
 
 Utwórz .github/copilot-instructions.md zawierający zwięzłe, globalne zasady pracy GitHub Copilota:
 - cel aplikacji i odnośniki do dokumentacji domenowej;
-- zatwierdzony stos technologiczny i architektura DDD;
+- zatwierdzony stos technologiczny i architektura DDD; przyjmij najnowszą stabilną wersję Spring Boot wraz z kompatybilną wersją Spring Framework oraz PostgreSQL jako bazę danych;
 - odpowiedzialności warstw i kierunki zależności;
 - nazewnictwo zgodne z Ubiquitous Language;
 - standardy kodowania: preferuj Java records dla odpowiednich DTO/value objects, constructor injection, ogranicz zbędny Lombok;
@@ -61,7 +61,7 @@ Na podstawie dokumentacji, kodu i .github/copilot-instructions.md przygotuj inst
 - frontend.instructions.md: formularze, komunikacja z API, walidacja i stany błędów;
 - testing.instructions.md: organizacja testów, czytelne scenariusze i właściwe granice testowania.
 
-Każdy plik powinien mieć poprawny front matter YAML z applyTo dopasowanym do rzeczywistych ścieżek projektu i krótkie zasady specyficzne dla obszaru. Jeśli struktury jeszcze nie ma, oznacz proponowane wzorce ścieżek do późniejszej weryfikacji. Nie zakładaj konkretnej bazy danych ani frameworka UI bez decyzji w dokumentacji. Nie dubluj instrukcji globalnych. Pisz po angielsku. Nie zmieniaj kodu ani treści wykładu.
+Każdy plik powinien mieć poprawny front matter YAML z applyTo dopasowanym do rzeczywistych ścieżek projektu i krótkie zasady specyficzne dla obszaru. Jeśli struktury jeszcze nie ma, oznacz proponowane wzorce ścieżek do późniejszej weryfikacji. W instrukcjach uwzględnij najnowszą stabilną wersję Spring Boot wraz z kompatybilną wersją Spring Framework oraz PostgreSQL jako zatwierdzoną bazę danych. Nie zakładaj frameworka UI bez decyzji w dokumentacji. Nie dubluj instrukcji globalnych. Pisz po angielsku. Nie zmieniaj kodu ani treści wykładu.
 
 3.1. warstwa REST
 
@@ -173,7 +173,7 @@ Wykorzystaj instrukcje z .github/skills/spring-rest-api/SKILL.md oraz wskazane w
 
 Przygotuj przykładowe instrukcje AGENTS.md dla Codex Agenta i innych narzędzi obsługujących ten format, na podstawie istniejącej dokumentacji oraz instrukcji GitHub Copilot.
 
-Utwórz główny AGENTS.md z zasadami architektury, standardami kodowania, dokumentacją, poleceniami budowania i testowania oraz ograniczeniami zmian. Przygotuj dodatkowe AGENTS.md w faktycznych katalogach domeny, warstwy aplikacyjnej, REST API, persystencji i frontendu, jeżeli istnieją i wymagają osobnych instrukcji.
+Utwórz główny AGENTS.md z zasadami architektury, standardami kodowania, dokumentacją, poleceniami budowania i testowania oraz ograniczeniami zmian. Wskaż w nim, że projekt korzysta z najnowszej stabilnej wersji Spring Boot wraz z kompatybilną wersją Spring Framework oraz z PostgreSQL jako bazy danych. Przygotuj dodatkowe AGENTS.md w faktycznych katalogach domeny, warstwy aplikacyjnej, REST API, persystencji i frontendu, jeżeli istnieją i wymagają osobnych instrukcji.
 
 Zachowaj zgodność z instrukcjami Copilota; nie wprowadzaj sprzecznych reguł. Preferuj wspólne źródła zasad w docs/, aby ograniczyć duplikację. Nie usuwaj istniejących plików instrukcji. Nie twórz sztucznych modułów tylko po to, aby umieścić AGENTS.md.
 
