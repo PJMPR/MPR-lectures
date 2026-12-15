@@ -298,6 +298,51 @@ Czy reviewer bez edycji jest bardziej rzetelny?
 
 **Cel**: Pokazać jak slash commands przyspieszają pracę z agenta, plus wołanie skillów i prompt files.
 
+---
+
+## 8B. Personal skills — umieszczanie w user home [BONUS]
+
+**Cel**: Pokazać różnicę między project skills a personal skills, oraz ponowne użycie między repozytoriami.
+
+**Scenariusz:**
+
+Skills można trzymać w dwóch miejscach:
+
+1. **Project skill** — `.github/skills/` (lub `.claude/skills/`, `.agents/skills/`)
+   - Dostępny tylko w tym repozytorium
+   - Użycie: reguły specyficzne (np. `domain-change` dla konkretnego projektu)
+
+2. **Personal skill** — `~/.copilot/skills/` (lub `~/.agents/skills/` w home directory)
+   - Dostępny we wszystkich projektach na tej maszynie
+   - Użycie: uniwersalne procedury (security audit, testing framework, deployment)
+
+**Przykład:**
+
+Zamiast duplikować `testing-checklist` w każdym repozytorium:
+```
+~/.copilot/skills/
+├── testing-checklist/
+│   ├── SKILL.md
+│   └── references/test-scenarios.md
+├── security-audit/
+│   ├── SKILL.md
+│   └── references/cwe-checklist.md
+└── deployment-checklist/
+    ├── SKILL.md
+    └── references/health-checks.md
+```
+
+Teraz wszystkie repozytoria mogą wołać: `/testing-checklist`, `/security-audit`, `/deployment-checklist`.
+
+**Obserwuj**:
+- Czy agent odkrywa personal skills z `~/.copilot/skills/`?
+- Czy jest różnica w szybkości ładowania project vs. personal?
+- Jakie uniwersalne procedury byś przechowywał w `~/.copilot/skills/`?
+
+---
+
+**Cel**: Pokazać jak slash commands przyspieszają pracę z agenta, plus wołanie skillów i prompt files.
+
 **Scenariusz:**
 
 Zamiast pisać długie polecenia, możesz używać slash commands:
