@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Od wymagań biznesowych do implementacji | MPR Lectures</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/atom-one-dark.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/09-copilot-intellij.css">
+  <link rel="stylesheet" href="../css/12-requirements-to-implementation.css">
+</head>
+<body>
+<header>
+  <nav>
+    <div class="logo">MPR</div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="#requirement">Wymaganie</a></li>
+      <li><a href="#specification">Specyfikacja</a></li>
+      <li><button class="slide-launch" id="slide-launch" type="button">▶ Slajdy</button></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section id="top">
+    <h1 class="animate-glow">Od wymagań biznesowych do implementacji</h1>
+    <p class="kicker">WYMAGANIE // DOMENA // SPECYFIKACJA // DOWÓD</p>
+    <p>Jak przejść od potrzeby opisanej przez biznes do małej, sprawdzalnej zmiany w kodzie — używając AI do analizy i planowania, ale nie oddając jej decyzji domenowych.</p>
+  </section>
+
+  <section id="requirement">
+    <h2>Problem zaczyna się przed pierwszą linijką kodu</h2>
+    <div class="requirement-card">
+      <span class="hud-tag">POTRZEBA BIZNESOWA</span>
+      <p>„Uczestnicy nie powinni trafiać na dwa wydarzenia w tej samej sali o tej samej porze. Zablokuj takie konflikty przy dodawaniu wydarzenia.”</p>
+    </div>
+    <p>To opis intencji, nie kompletna instrukcja implementacji. Nie mówi jeszcze, co oznacza „ta sama sala”, które statusy są aktywne ani czy wydarzenia stykające się końcem i początkiem czasu są konfliktem.</p>
+    <div class="domain-note"><strong>AI może odkryć brakujące decyzje.</strong> Nie może wiarygodnie podjąć ich za ekspertów domenowych. Najpierw zbieramy fakty, pytania i uzgodnione reguły.</div>
+  </section>
+
+  <section>
+    <h2>Oddziel fakty, interpretacje i decyzje</h2>
+    <div class="evidence-grid">
+      <article><span class="evidence-label">FAKT</span><p>Model harmonogramu ma wydarzenie, salę, przedział czasu i status. W tym projekcie tylko wydarzenie zaplanowane jest aktywne.</p></article>
+      <article><span class="evidence-label">INTERPRETACJA</span><p>„Ta sama sala” powinna oznaczać tę samą tożsamość sali, a nie przypadkiem zbieżną nazwę.</p></article>
+      <article><span class="evidence-label">DO UZGODNIENIA</span><p>Czy reguła dotyczy tylko planowanych wydarzeń? Czy anulowane wydarzenie zwalnia swój przedział?</p></article>
+      <article><span class="evidence-label">DOWÓD</span><p>Przykłady i testy powinny pokazać konflikt, brak konfliktu, granicę czasu i anulowanie.</p></article>
+    </div>
+    <div class="question"><strong>Nie podnoś przypuszczenia do rangi wymagania.</strong> Oznacz źródło informacji. Gdy źródła się różnią, przedstaw rozbieżność i poproś o decyzję.</div>
+  </section>
+
+  <section>
+    <h2>AI jako partner analizy wymagań</h2>
+    <p>Poproś model, aby najpierw przeanalizował opis bez modyfikowania kodu. Niech wypisze niejasne terminy, ukryte założenia, przypadki brzegowe oraz pytania do właściciela procesu.</p>
+    <pre><code class="language-text">Przeanalizuj wymaganie, ale nie zmieniaj plików.
+Oddziel:
+- fakty podane w opisie,
+- założenia, które trzeba potwierdzić,
+- pytania do eksperta domenowego,
+- scenariusze poprawne i odrzucane.
+Nie wybieraj samodzielnie odpowiedzi na pytania biznesowe.
+Dla każdego wniosku wskaż, z czego wynika.</code></pre>
+    <div class="analysis-flow">
+      <div><strong>Opis</strong><span>język potrzeby</span></div><b aria-hidden="true">›</b>
+      <div><strong>Dociekanie</strong><span>braki i scenariusze</span></div><b aria-hidden="true">›</b>
+      <div><strong>Uzgodnienie</strong><span>zatwierdzone decyzje</span></div><b aria-hidden="true">›</b>
+      <div><strong>Kryteria</strong><span>obserwowalne zachowanie</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Od niejasności do sprawdzalnych reguł</h2>
+    <table>
+      <thead><tr><th>Pytanie</th><th>Decyzja przykładowa</th><th>Przykład do sprawdzenia</th></tr></thead>
+      <tbody>
+        <tr><td>Co oznacza „aktywne”?</td><td>Zaplanowane wydarzenie jest aktywne; anulowane nie.</td><td>Anulowane wydarzenie nie blokuje sali.</td></tr>
+        <tr><td>Co oznacza „ta sama sala”?</td><td>Ten sam identyfikator sali.</td><td>Dwie różne sale mogą być użyte równolegle.</td></tr>
+        <tr><td>Kiedy przedziały kolidują?</td><td>Czasy są półotwarte: <code>[start, end)</code>.</td><td>10:00–11:00 i 11:00–12:00 nie kolidują.</td></tr>
+        <tr><td>Gdzie odrzucić konflikt?</td><td>W modelu, który chroni regułę planowania.</td><td>Nie da się ominąć reguły innym wejściem do systemu.</td></tr>
+      </tbody>
+    </table>
+    <p>To przykładowe rozstrzygnięcia do potwierdzenia, nie uniwersalne prawdy biznesowe. Po zatwierdzeniu każde z nich powinno mieć powiązany scenariusz i kryterium akceptacji.</p>
+  </section>
+
+  <section>
+    <h2>DDD pomaga ustalić właściciela reguły</h2>
+    <p>W DDD wymaganie jest wyrażane językiem domeny i chronione przez model, który zna pojęcia oraz niezmienniki. W przykładzie <code>DaySchedule</code> przyjmuje wydarzenia, a <code>TimeSlot</code> określa zachowanie przedziałów czasu.</p>
+    <div class="ddd-map">
+      <div><strong>Język</strong><span>wydarzenie, sala, zaplanowane, anulowane</span></div>
+      <b aria-hidden="true">›</b>
+      <div><strong>Model</strong><span>DaySchedule, ScheduledEvent, TimeSlot, Room</span></div>
+      <b aria-hidden="true">›</b>
+      <div><strong>Niezmiennik</strong><span>brak nakładania aktywnych wydarzeń w tej samej sali</span></div>
+    </div>
+    <div class="domain-note"><strong>Reguła biznesowa nie należy do promptu ani kontrolera.</strong> Umieść ją przy modelu, który ma wiedzę i odpowiedzialność, by ją egzekwować. Szczegóły persystencji czy interfejsu nie powinny zmieniać jej znaczenia.</div>
+  </section>
+
+  <section>
+    <h2>Kryteria akceptacji łączą domenę z zachowaniem</h2>
+    <div class="criteria-grid">
+      <div><span class="criteria-mark">GIVEN</span><p>W tej samej sali zaplanowano wydarzenie 10:00–11:00.</p></div>
+      <div><span class="criteria-mark">WHEN</span><p>Dodajemy inne zaplanowane wydarzenie 10:30–11:30.</p></div>
+      <div><span class="criteria-mark">THEN</span><p>Dodanie zostaje odrzucone jako konflikt sali.</p></div>
+    </div>
+    <div class="criteria-grid">
+      <div><span class="criteria-mark">GIVEN</span><p>Wydarzenie w sali A kończy się o 11:00.</p></div>
+      <div><span class="criteria-mark">WHEN</span><p>Inne wydarzenie w tej sali zaczyna się o 11:00.</p></div>
+      <div><span class="criteria-mark">THEN</span><p>Oba wydarzenia są dozwolone, bo przedziały się stykają, lecz nie nakładają.</p></div>
+    </div>
+    <p>„Działa poprawnie” zamienia się w obserwowalny rezultat. Te same przykłady prowadzą rozmowę z ekspertem, projekt testów i ocenę gotowej implementacji.</p>
+  </section>
+
+  <section>
+    <h2>Dekomponuj pionowo, nie według listy warstw</h2>
+    <p>Duże polecenie „dodaj rezerwację sal” miesza model, API, bazę i UI. Zacznij od najmniejszego przepływu, który dostarcza zachowanie biznesowe, i rozwijaj go w małych, weryfikowalnych krokach.</p>
+    <ol class="steps">
+      <li><strong>Uzgodnij regułę</strong><span>statusy, tożsamość sali, semantyka czasu i przykłady.</span></li>
+      <li><strong>Utrwal kontrakt testem</strong><span>konflikt, brak konfliktu, styk przedziałów i anulowanie.</span></li>
+      <li><strong>Dodaj niezmiennik do modelu</strong><span>odrzucenie konfliktu w ścieżce planowania.</span></li>
+      <li><strong>Weryfikuj przyrost</strong><span>testy domenowe i przegląd różnicy względem zakresu.</span></li>
+      <li><strong>Rozszerzaj świadomie</strong><span>dopiero potem rozważ granice API, przechowywania lub UI, jeśli należą do wymagania.</span></li>
+    </ol>
+    <div class="question"><strong>Plan jest hipotezą, nie pozwoleniem na nieograniczone zmiany.</strong> Każdy krok ma wskazywać zakres, zależność, ryzyko i sposób sprawdzenia.</div>
+  </section>
+
+  <section id="specification">
+    <h2>Spec-Driven Development: specyfikacja przed kodem</h2>
+    <p>Spec-Driven Development traktuje specyfikację jako jawny kontrakt prowadzący implementację. Specyfikacja nie jest długim promptem ani zbiorem domysłów wygenerowanych przez AI: zapisuje zatwierdzone reguły, kryteria, ograniczenia i pytania, które nadal blokują pracę.</p>
+    <pre><code class="language-markdown"># BR-07 — Konflikt wydarzeń w sali
+## Kontekst
+DaySchedule przyjmuje wydarzenia dla jednego dnia.
+## Zatwierdzone reguły
+- Aktywne są wydarzenia zaplanowane; anulowane nie blokują sali.
+- Sala jest identyfikowana przez swój identyfikator.
+- Przedziały [start, end) stykające się na granicy nie kolidują.</code></pre>
+    <pre><code class="language-markdown">## Kryteria akceptacji
+- Nakładanie w tej samej sali: odrzuć.
+- Nakładanie w innej sali, styk przedziałów lub anulowane wydarzenie: dozwolone.
+## Ograniczenia i pytania
+- Zachowaj publiczne API; bez nowych zależności ani warstw poza zakresem.
+- Przy sprzeczności ze źródłami zatrzymaj implementację i zapytaj.</code></pre>
+    <p>Utrzymuj rozróżnienie między zatwierdzonymi regułami a pytaniami. Jeśli kod, testy i specyfikacja nie zgadzają się, nie każ AI wybierać „najbardziej prawdopodobnego” źródła — wyjaśnij konflikt i wstrzymaj tę decyzję.</p>
+  </section>
+
+  <section>
+    <h2>Kod jest konsekwencją kontraktu</h2>
+    <p>Poniższy fragment pokazuje sam predykat konfliktu. Jego dokładne użycie zależy od istniejącego modelu i uzgodnionego zakresu:</p>
+    <pre><code class="language-java">private boolean conflictsWithActiveEvent(
+        List&lt;ScheduledEvent&gt; events,
+        ScheduledEvent candidate) {
+    return events.stream()
+            .filter(ScheduledEvent::isActive)
+            .filter(existing -> existing.room().id()
+                    .equals(candidate.room().id()))
+            .anyMatch(existing -> existing.timeSlot()
+                    .overlaps(candidate.timeSlot()));
+}</code></pre>
+    <p>To nie zastępuje walidacji całego modelu. Najpierw porównaj predykat z zatwierdzoną specyfikacją, a potem umieść go przy operacji planowania tak, by nie dało się ominąć chronionego niezmiennika.</p>
+  </section>
+
+  <section>
+    <h2>Przykładowy przepływ pracy z AI</h2>
+    <div class="workflow">
+      <div><b>01</b><strong>Analiza</strong><span>AI wskazuje fakty, luki i pytania; człowiek uzgadnia odpowiedzi.</span></div>
+      <div><b>02</b><strong>Specyfikacja</strong><span>Zapisujemy słownik, reguły, przykłady i kryteria akceptacji.</span></div>
+      <div><b>03</b><strong>Plan</strong><span>Agent wskazuje pliki, testy, małe kroki i ryzyka; człowiek zatwierdza zakres.</span></div>
+      <div><b>04</b><strong>Implementacja</strong><span>Małe przyrosty w kolejności wynikającej z zależności.</span></div>
+      <div><b>05</b><strong>Weryfikacja</strong><span>Testy, kryteria, diff i aktualność specyfikacji.</span></div>
+    </div>
+    <pre><code class="language-text">Użyj zatwierdzonej specyfikacji BR-07.
+Najpierw pokaż plan bez edycji:
+- pliki i odpowiedzialności,
+- testy dla każdego kryterium,
+- ryzyka i założenia,
+- elementy poza zakresem.
+Zatrzymaj się przy sprzeczności albo potrzebie zmiany API.
+Po akceptacji wykonuj małe kroki, uruchom testy
+i pokaż, które kryteria zostały nimi potwierdzone.</code></pre>
+  </section>
+
+  <section>
+    <h2>Typowe pułapki</h2>
+    <div class="pitfall-grid">
+      <div><strong>AI dopowiada reguły</strong><span>Oddziel propozycje od zatwierdzonych decyzji.</span></div>
+      <div><strong>Kod przed przykładem</strong><span>Najpierw ustal zachowanie na przypadkach typowych i brzegowych.</span></div>
+      <div><strong>Specyfikacja jako prompt</strong><span>Prompt kieruje pracą; specyfikacja utrwala kontrakt niezależny od rozmowy.</span></div>
+      <div><strong>Plan bez dowodu</strong><span>Każdy krok powiąż z testem lub innym sprawdzalnym kryterium.</span></div>
+      <div><strong>Za szeroki zakres</strong><span>Nie dorabiaj API, bazy i UI, jeśli wymaganie dotyczy reguły domenowej.</span></div>
+      <div><strong>Nieaktualna specyfikacja</strong><span>Po zatwierdzonej zmianie zachowania zaktualizuj również kontrakt.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Podsumowanie: od potrzeby do dowodu</h2>
+    <div class="closing-flow"><span>Potrzeba</span><b aria-hidden="true">›</b><span>Pytania</span><b aria-hidden="true">›</b><span>Reguły</span><b aria-hidden="true">›</b><span>Specyfikacja</span><b aria-hidden="true">›</b><span>Mały przyrost</span><b aria-hidden="true">›</b><span>Testy i review</span></div>
+    <ul>
+      <li>AI pomaga analizować wymaganie, lecz decyzje biznesowe należą do ludzi.</li>
+      <li>DDD dostarcza języka i wskazuje miejsce odpowiedzialne za niezmiennik.</li>
+      <li>Kryteria akceptacji zmieniają niejasną intencję w sprawdzalne zachowanie.</li>
+      <li>Specyfikacja prowadzi planowanie, implementację i weryfikację.</li>
+      <li>Testy, diff i review potwierdzają wynik — sam raport AI nie jest dowodem.</li>
+    </ul>
+    <details class="sources">
+      <summary>Źródła i dalsza lektura</summary>
+      <ul>
+        <li><a href="https://martinfowler.com/bliki/DomainDrivenDesign.html">Martin Fowler: Domain Driven Design</a></li>
+        <li><a href="https://www.agilealliance.org/glossary/acceptance-criteria/">Agile Alliance: Acceptance Criteria</a></li>
+        <li><a href="https://martinfowler.com/bliki/SpecificationByExample.html">Martin Fowler: Specification by Example</a></li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="lecture-navigation">
+    <a href="11-instructions-prompts-skills-agents.html" class="btn btn-secondary">Poprzedni wykład</a>
+    <a href="../index.html#lectures" class="btn">Lista wykładów</a>
+  </section>
+</main>
+<footer>
+  <p><strong>MPR Lectures</strong> — Od wymagań biznesowych do implementacji</p>
+  <p><a href="#top">Wróć na początek</a></p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<script>hljs.highlightAll()</script>
+<script src="../js/main.js"></script>
+<script src="../js/09-copilot-intellij.js"></script>
+<script>document.querySelector('.slide-deck-brand')?.replaceChildren(document.createTextNode('MPR // WYMAGANIA DO IMPLEMENTACJI'));</script>
+</body>
+</html>
