@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="description" content="Wymagania i kryteria oceny projektu zaliczeniowego z MPR i JAZ.">
+  <title>Projekt zaliczeniowy | MPR Lectures</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header><nav><div class="logo">MPR</div><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="#common">Wymagania</a></li><li><a href="#grading">Punktacja</a></li></ul></nav></header>
+  <main>
+    <section id="top"><h1 class="animate-glow">Projekt zaliczeniowy JAZ + MPR</h1><p>Jeden indywidualny projekt, oceniany niezależnie z perspektywy dwóch przedmiotów. Na MPR liczy się model domenowy, architektura, testy i kontrolowany proces pracy z AI.</p><div><a class="btn" href="https://pjmpr.github.io/JAZ-lectures/project-requirements.html">Zobacz kryteria JAZ</a></div></section>
+
+    <section id="common"><h2>Wymagania wspólne</h2><ul>
+      <li>projekt indywidualny, realizowany do końca semestru;</li>
+      <li>Java 21, Spring Boot oraz Maven lub Gradle;</li>
+      <li>dowolny serwer relacyjnej bazy danych i obowiązkowo Spring Data JPA;</li>
+      <li>minimum 5 tabel biznesowych z uzasadnionymi relacjami;</li>
+      <li>REST API i pełny CRUD dla minimum 3 głównych zasobów;</li>
+      <li>DTO, walidacja, obsługa błędów i odpowiednie kody HTTP;</li>
+      <li>co najmniej jeden proces i reguły biznesowe wykraczające poza CRUD;</li>
+      <li>automatyczne testy, dokumentacja i instrukcja uruchomienia;</li>
+      <li>UI jest opcjonalne, a migracje Flyway/Liquibase nie są wymagane.</li>
+    </ul><div class="project-callout"><strong>Model danych:</strong> pięć tabel musi reprezentować istotne pojęcia domenowe. Tabele techniczne, autoryzacyjne, generowane przez biblioteki lub sztucznie wydzielone nie są liczone.</div></section>
+
+    <section id="grading"><h2>MPR — kryteria oceny</h2><div class="requirements-grid">
+      <article><span>25 pkt</span><h3>DDD i model domenowy</h3><ul><li>opis domeny i celu — 3;</li><li>Ubiquitous Language — 3;</li><li>encje i Value Objects — 5;</li><li>agregaty i Aggregate Roots — 6;</li><li>inwarianty — 5;</li><li>Bounded Context lub Context Map — 3.</li></ul></article>
+      <article><span>20 pkt</span><h3>Architektura heksagonalna</h3><ul><li>niezależna domena — 6;</li><li>przypadki użycia — 4;</li><li>porty wejściowe i wyjściowe — 4;</li><li>REST jako adapter wejściowy — 2;</li><li>baza i integracje jako adaptery wyjściowe — 2;</li><li>kierunek zależności — 2.</li></ul></article>
+      <article><span>15 pkt</span><h3>Testy</h3><ul><li>testy jednostkowe domeny — 5;</li><li>testy przypadków użycia — 3;</li><li>testy integracyjne JPA — 3;</li><li>testy REST API — 2;</li><li>przypadki negatywne i brzegowe — 1;</li><li>reguły powiązane z testami — 1.</li></ul></article>
+      <article><span>25 pkt</span><h3>Specification-Driven Development</h3><ul><li>cel, zakres i elementy poza zakresem — 3;</li><li>wymagania z trwałymi identyfikatorami — 4;</li><li>kryteria akceptacji Given/When/Then — 5;</li><li>mapowanie wymaganie → kod → test — 5;</li><li>plan małych przyrostów — 3;</li><li>udokumentowane decyzje i zmiany specyfikacji — 3;</li><li>review zgodności implementacji ze specyfikacją — 2.</li></ul></article>
+      <article><span>15 pkt</span><h3>AI i context engineering</h3><ul><li>instrukcje projektowe dla agenta — 3;</li><li>kontekst domenowy i techniczny — 4;</li><li>prompty, szablony lub skille — 3;</li><li>analiza → plan → implementacja → review — 2;</li><li>weryfikacja i odrzucone propozycje AI — 3.</li></ul></article>
+    </div><div class="project-callout"><strong>Minimalne wyniki:</strong> co najmniej 10/25 za model domenowy, 8/20 za architekturę i 6/15 za testy. Dokumentacja, SDD ani materiały AI nie zastępują poprawnego modelu, architektury i działających testów.</div></section>
+
+    <section id="rules"><h2>Zasady oceny MPR</h2><p>Model domenowy powinien zawierać zachowanie i chronić reguły biznesowe. Kontroler nie powinien zawierać reguł ani korzystać bezpośrednio z repozytorium Spring Data. Szczegóły Springa, REST i JPA nie powinny przenikać do domeny.</p><p>Specyfikacja powinna powstawać przed kodem i zmieniać się wraz z projektem. Oceniane jest świadome użycie AI, a nie liczba wygenerowanych linii. Student odpowiada za całość projektu i musi umieć wyjaśnić każdą jego część.</p></section>
+
+    <section id="delivery"><h2>Oddanie i prezentacja</h2><p>Repozytorium powinno zawierać oznaczoną wersję do oceny, kod, testy, README, sposób utworzenia schematu bazy, dokumentację domenową, specyfikację, kryteria akceptacji, opis architektury, przykłady API oraz opis procesu wykorzystania AI.</p><p>Podczas prezentacji student uruchamia aplikację i testy, wyjaśnia agregaty, inwarianty, porty i adaptery oraz pokazuje powiązanie wybranej reguły ze specyfikacją, implementacją i testem.</p><h3>Progi ocen</h3><table><thead><tr><th>Punkty</th><th>Ocena</th></tr></thead><tbody><tr><td>0–50</td><td>2,0</td></tr><tr><td>51–60</td><td>3,0</td></tr><tr><td>61–70</td><td>3,5</td></tr><tr><td>71–80</td><td>4,0</td></tr><tr><td>81–90</td><td>4,5</td></tr><tr><td>91–100</td><td>5,0</td></tr></tbody></table></section>
+  </main>
+  <footer><p><strong>MPR Lectures</strong> — projekt zaliczeniowy JAZ + MPR</p></footer>
+</body>
+</html>

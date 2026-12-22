@@ -43,3 +43,12 @@ footer{margin-top:4rem;padding:3rem 2rem;color:var(--muted);text-align:center;ba
 h3{margin:2rem 0 .7rem;color:var(--amber);font-size:1.05rem}p{margin-bottom:1rem;font-size:1.04rem}strong{color:#f3ffff}
 .hud-tag,.status-tag{display:inline-block;vertical-align:.12em;margin-right:.55rem;padding:.22rem .45rem;color:var(--cyan);font:700 .58rem/1 var(--display);letter-spacing:.08em;border:1px solid rgba(56,232,255,.38);background:rgba(56,232,255,.07);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
 .status-tag{min-width:3.6rem;text-align:center}.status-ok{color:var(--green);border-color:rgba(108,255,178,.42);background:rgba(108,255,178,.07)}.status-error{color:var(--red);border-color:rgba(255,75,53,.48);background:rgba(255,75,53,.08)}
+
+/* Projekt zaliczeniowy */
+.requirements-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.requirements-grid article{position:relative;padding:1.35rem;background:#071116;border:1px solid var(--steel);border-top:3px solid var(--cyan)}
+.requirements-grid article>span{display:inline-block;padding:.3rem .55rem;color:#041014;background:var(--green);font:700 .72rem var(--display)}
+.requirements-grid article h3{margin-top:1rem}
+.requirements-grid article li{font-size:.94rem}
+.project-callout{margin-top:1.5rem;padding:1rem 1.2rem;border:1px solid rgba(255,179,33,.35);border-left:4px solid var(--amber);background:rgba(255,179,33,.06)}
+@media(max-width:760px){.requirements-grid{grid-template-columns:1fr}}
